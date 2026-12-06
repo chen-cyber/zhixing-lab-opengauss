@@ -2,10 +2,10 @@
 
 ## 源码与下载
 
-仓库和完整发布包均包含预构建部署所需的 JAR 与健康检查类。也可运行 scripts/build.sh 或 scripts/build.ps1 从源码重新构建。
+仓库及 v1.0.0 版本源码 ZIP 均包含预构建部署所需的 JAR 与健康检查类。也可运行 scripts/build.sh 或 scripts/build.ps1 从源码重新构建。
 
 - 项目仓库：https://github.com/chen-cyber/zhixing-lab-opengauss
-- v1.0.0 完整应用源码包（含已构建 JAR）：https://github.com/chen-cyber/zhixing-lab-opengauss/releases/download/v1.0.0/zhixing-lab-1.0.0.zip
+- v1.0.0 完整应用源码包（含已构建 JAR）：https://github.com/chen-cyber/zhixing-lab-opengauss/archive/refs/tags/v1.0.0.zip
 - 验收日期：2026-12-04。真实运行记录见 `docs/VALIDATION.md`。
 
 可直接使用下列完整包；它包含 Docker 预构建路线需要的 JAR 与健康检查类。报告使用 A、B、C 标识三位成员，个人信息与学校报告单独交付，不放入本仓库。
