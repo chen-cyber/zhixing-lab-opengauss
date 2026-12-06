@@ -2,7 +2,7 @@
 
 ## 源码与下载
 
-仓库以源码为主，不提交 backend/target 构建产物。预构建 Docker 路线请下载 Release 完整包；从仓库克隆则先运行 scripts/build.sh 或 scripts/build.ps1，或使用源码 Dockerfile。
+仓库和完整发布包均包含预构建部署所需的 JAR 与健康检查类。也可运行 scripts/build.sh 或 scripts/build.ps1 从源码重新构建。
 
 - 项目仓库：https://github.com/chen-cyber/zhixing-lab-opengauss
 - v1.0.0 完整应用源码包（含已构建 JAR）：https://github.com/chen-cyber/zhixing-lab-opengauss/releases/download/v1.0.0/zhixing-lab-1.0.0.zip
