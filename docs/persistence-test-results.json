@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "reservationId": 54,
+  "statusBefore": "PENDING",
+  "statusAfterRestart": "PENDING",
+  "cleanupStatus": "CANCELLED"
+}

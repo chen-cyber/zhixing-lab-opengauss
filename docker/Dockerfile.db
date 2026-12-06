@@ -1,0 +1,7 @@
+FROM opengauss/opengauss:5.0.0
+ENV GAUSSHOME=/usr/local/opengauss LD_LIBRARY_PATH=/usr/local/opengauss/lib GAUSSLOG=/var/lib/opengauss/log
+COPY docker/db-entrypoint.sh /usr/local/bin/lab-db-entrypoint.sh
+COPY docker/init-database.sh /docker-entrypoint-initdb.d/01-lab.sh
+ENTRYPOINT ["bash", "/usr/local/bin/lab-db-entrypoint.sh"]
+CMD ["gaussdb"]
+STOPSIGNAL SIGINT

@@ -1,0 +1,2 @@
+# Only the optional black-box API checks use Python packages.
+requests>=2.32.4,<3

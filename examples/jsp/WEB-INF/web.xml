@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+  <display-name>Lab JSP teaching</display-name>
+  <security-constraint><web-resource-collection><web-resource-name>Teaching pages</web-resource-name><url-pattern>/*</url-pattern></web-resource-collection><auth-constraint><role-name>teacher</role-name></auth-constraint></security-constraint>
+  <login-config><auth-method>BASIC</auth-method><realm-name>Lab JSP teaching</realm-name></login-config>
+  <security-role><role-name>teacher</role-name></security-role>
+  <session-config><cookie-config><http-only>true</http-only></cookie-config></session-config>
+</web-app>

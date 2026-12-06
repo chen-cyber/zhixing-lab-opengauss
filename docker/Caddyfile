@@ -1,0 +1,5 @@
+# Local HTTPS teaching example. The browser must trust Caddy's local CA.
+https://localhost {
+    tls internal
+    reverse_proxy app:8080
+}

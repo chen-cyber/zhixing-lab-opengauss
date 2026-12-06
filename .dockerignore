@@ -1,0 +1,10 @@
+.git
+.env
+.run
+.tools
+**/node_modules
+**/test-results
+**/playwright-report
+docs/screenshots
+**/*.zip
+**/*.tar

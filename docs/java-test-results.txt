@@ -1,0 +1,9 @@
+-------------------------------------------------------------------------------
+Test set: edu.ustb.lab.BookingRulesTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 s -- in edu.ustb.lab.BookingRulesTest
+
+-------------------------------------------------------------------------------
+Test set: edu.ustb.lab.EquipmentIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.799 s -- in edu.ustb.lab.EquipmentIntegrationTest

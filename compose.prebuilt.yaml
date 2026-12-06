@@ -1,0 +1,7 @@
+# Optional override: use the supplied, tested JAR rather than build Java/Node in Docker.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.prebuilt
+      network: none

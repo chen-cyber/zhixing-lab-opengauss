@@ -1,0 +1,22 @@
+# Connect the app to an already running openGauss database.
+name: zhixing-lab-external
+services:
+  app:
+    build: .
+    image: zhixing-lab:1.0
+    environment:
+      DB_URL: ${DB_URL:?Set the existing database JDBC URL}
+      DB_USER: ${DB_USER:-lab_app}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:?Set APP_ADMIN_PASSWORD}
+      APP_DEMO_PASSWORD: ${APP_DEMO_PASSWORD:?Set APP_DEMO_PASSWORD}
+      APP_SEED: ${APP_SEED:-true}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TZ: Asia/Shanghai
+    ports: ["${BIND_HOST:-127.0.0.1}:${APP_PORT:-8080}:8080"]
+    read_only: true
+    tmpfs: ["/tmp:size=96m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    restart: unless-stopped

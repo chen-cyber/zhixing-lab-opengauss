@@ -1,0 +1,76 @@
+name: zhixing-lab
+services:
+  db:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.db
+    image: zhixing-lab-db:1.0
+    environment:
+      GS_PASSWORD: ${DB_BOOTSTRAP_PASSWORD:?Run scripts/init_env.py first}
+      DB_SUPER_PASSWORD: ${DB_SUPER_PASSWORD:?Run scripts/init_env.py first}
+      GS_DB: postgres
+      GS_NODENAME: labdb
+      DB_PASSWORD: ${DB_PASSWORD:?Run scripts/init_env.py first}
+      TZ: Asia/Shanghai
+    volumes:
+      - gauss-data:/var/lib/opengauss/data
+    shm_size: 512mb
+    ulimits:
+      nofile: {soft: 65536, hard: 65536}
+    healthcheck:
+      test: ["CMD-SHELL", "gosu opengauss bash -c 'export LD_LIBRARY_PATH=/usr/local/opengauss/lib; /usr/local/opengauss/bin/gsql -d lab_reserve -At -c \"SELECT 1\"' | grep -qx 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+    restart: unless-stopped
+    networks:
+      lab:
+        ipv4_address: 172.30.90.11
+  app:
+    build: .
+    image: zhixing-lab:1.0
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DB_URL: jdbc:opengauss://db:5432/lab_reserve
+      DB_USER: lab_app
+      DB_PASSWORD: ${DB_PASSWORD:?Run scripts/init_env.py first}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:?Run scripts/init_env.py first}
+      APP_DEMO_PASSWORD: ${APP_DEMO_PASSWORD:?Run scripts/init_env.py first}
+      APP_SEED: ${APP_SEED:-true}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TZ: Asia/Shanghai
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${APP_PORT:-8080}:8080"
+    read_only: true
+    tmpfs: ["/tmp:size=96m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    restart: unless-stopped
+    networks:
+      lab:
+        ipv4_address: 172.30.90.10
+  jsp:
+    profiles: [teaching]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.jsp
+    depends_on:
+      app: {condition: service_healthy}
+    environment:
+      DB_URL: jdbc:opengauss://db:5432/lab_reserve
+      DB_USER: lab_app
+      DB_PASSWORD: ${DB_PASSWORD}
+      JSP_DEMO_PASSWORD: ${APP_ADMIN_PASSWORD}
+    ports: ["127.0.0.1:8089:8080"]
+    networks:
+      lab:
+        ipv4_address: 172.30.90.12
+volumes:
+  gauss-data:
+networks:
+  lab:
+    ipam:
+      config: [{subnet: 172.30.90.0/24}]

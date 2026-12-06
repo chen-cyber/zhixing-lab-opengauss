@@ -1,0 +1,17 @@
+.env
+.env.*.local
+node_modules/
+frontend/dist/
+backend/target/
+backend/src/main/resources/static/
+.tools/
+.run/
+test-results/
+playwright-report/
+*.log
+*.zip
+*.tar
+*.tar.gz
+.DS_Store
+*.tsbuildinfo
+.idea/

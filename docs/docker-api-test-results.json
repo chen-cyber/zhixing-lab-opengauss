@@ -1,0 +1,115 @@
+{
+  "baseUrl": "http://127.0.0.1:18082",
+  "results": [
+    {
+      "test": "login student",
+      "pass": true
+    },
+    {
+      "test": "login teacher",
+      "pass": true
+    },
+    {
+      "test": "login admin",
+      "pass": true
+    },
+    {
+      "test": "unauthenticated access denied",
+      "pass": true
+    },
+    {
+      "test": "student cannot read audit",
+      "pass": true
+    },
+    {
+      "test": "student cannot list others",
+      "pass": true
+    },
+    {
+      "test": "CSRF enforced",
+      "pass": true
+    },
+    {
+      "test": "server-side validation",
+      "pass": true
+    },
+    {
+      "test": "half-hour boundary validation",
+      "pass": true
+    },
+    {
+      "test": "maintenance blocks reservations",
+      "pass": true
+    },
+    {
+      "test": "SQL injection cannot log in",
+      "pass": true
+    },
+    {
+      "test": "create real reservation",
+      "pass": true
+    },
+    {
+      "test": "idempotent retry retains same ID",
+      "pass": true
+    },
+    {
+      "test": "idempotency rejects changed payload",
+      "pass": true
+    },
+    {
+      "test": "other user cannot cancel",
+      "pass": true
+    },
+    {
+      "test": "student cannot approve",
+      "pass": true
+    },
+    {
+      "test": "admin approval persisted",
+      "pass": true
+    },
+    {
+      "test": "duplicate approval rejected",
+      "pass": true
+    },
+    {
+      "test": "adjacent half-open slots allowed",
+      "pass": true
+    },
+    {
+      "test": "concurrent conflict: exactly one success",
+      "pass": true
+    },
+    {
+      "test": "CSV export returns attachment",
+      "pass": true
+    },
+    {
+      "test": "native Servlet executes",
+      "pass": true
+    },
+    {
+      "test": "real JDBC reports openGauss",
+      "pass": true
+    },
+    {
+      "test": "health includes database check",
+      "pass": true
+    },
+    {
+      "test": "cleanup reservation 51",
+      "pass": true
+    },
+    {
+      "test": "cleanup reservation 52",
+      "pass": true
+    },
+    {
+      "test": "cleanup reservation 53",
+      "pass": true
+    }
+  ],
+  "passed": 27,
+  "total": 27
+}
